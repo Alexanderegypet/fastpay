@@ -1,0 +1,9 @@
+# FastPay bot - Python 3.10+
+aiogram==3.15.0
+aiosqlite==0.22.1
+aiohttp==3.10.11
+python-dotenv==1.2.4
+openpyxl==3.1.5
+
+# Optional: only needed if you switch DATABASE_URL to PostgreSQL
+# asyncpg==0.29.0

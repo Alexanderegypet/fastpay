@@ -1,0 +1,35 @@
+# أسرار ومفاتيح - ممنوع تترفع على git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# قاعدة البيانات والنسخ الاحتياطية والتصديرات
+data/
+backups/
+exports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# بايثون
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# محرر / نظام
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# لوجات
+*.log
+logs/
