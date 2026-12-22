@@ -151,7 +151,8 @@ class App:
 
     async def _run_polling(self) -> None:
         assert self.bot is not None and self.dp is not None
-        await self.bot.delete_webhook(drop_pending_updates=True)
+        # من غير ما نرمي الرسايل اللي وصلت والبوت واقف: العميل مش مسؤول عن downtime
+        await self.bot.delete_webhook(drop_pending_updates=False)
         logger.info("شغال في وضع polling... (Ctrl+C للإيقاف)")
         await self.dp.start_polling(
             self.bot,
@@ -183,7 +184,7 @@ class App:
         await self.bot.set_webhook(
             cfg.webhook_url,
             secret_token=secret,
-            drop_pending_updates=True,
+            drop_pending_updates=False,
             allowed_updates=self.dp.resolve_used_update_types(),
         )
         runner = web.AppRunner(app)
